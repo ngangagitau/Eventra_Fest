@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Events | Eventra Fest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles (reused from landing page) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles (consistent with landing page) */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+        .nav-links .active {
+            color: #e74c3c;
+            border-bottom: 2px solid #e74c3c;
+        }
+
+        /* Page Banner */
+        .page-banner {
+            height: 300px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                              url('https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px; /* Account for fixed header */
+        }
+
+        .page-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+        }
+
+        /* Events Calendar Section */
+        .events-calendar {
+            padding: 4rem 0;
+            background-color: #f9f9f9;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .calendar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+        }
+
+        .month-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .month-nav button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #2c3e50;
+            transition: color 0.3s;
+        }
+
+        .month-nav button:hover {
+            color: #e74c3c;
+        }
+
+        .current-month {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background-color: white;
+            border-radius: 8px;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .calendar-day.empty {
+            visibility: hidden;
+        }
+
+        .calendar-day.has-event {
+            border: 2px solid #e74c3c;
+        }
+
+        .calendar-day:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .event-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            align-self: center;
+        }
+
+        /* Events List Section */
+        .events-list {
+            padding: 4rem 0;
+        }
+
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+
+        .event-date {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(231, 76, 60, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .event-day {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-month {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .event-info {
+            padding: 1.5rem;
+        }
+
+        .event-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #7f8c8d;
+        }
+
+        .event-meta i {
+            margin-right: 0.3rem;
+            color: #e74c3c;
+        }
+
+        .event-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .event-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-price {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 1.3rem;
+        }
+
+        .register-button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .register-button:hover {
+            background-color: #1a252f;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background-color: #2c3e50;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .newsletter-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Footer (consistent with landing page) */
+        footer {
+            background-color: #1a252f;
+            color: #95a5a6;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e74c3c;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-banner p {
+                font-size: 1rem;
+            }
+
+            .calendar-grid {
+                gap: 0.3rem;
+            }
+
+            .events-container {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .newsletter-input,
+            .newsletter-button {
+                width: 100%;
+                border-radius: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-banner h1 {
+                font-size: 2rem;
+            }
+
+            .current-month {
+                font-size: 1.4rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem;
+            }
+
+            .day-header {
+                font-size: 0.8rem;
+            }
+
+            .day-number {
+                font-size: 0.9rem;
+            }
+        }
+        /* Logo Styles */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .round-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .round-logo {
+            transform: rotate(15deg);
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo span span {
+            color: #e74c3c;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation (consistent with landing page) -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <!-- Round logo image -->
+                    <img src="logo.jpg" alt="Eventra Fest Logo" class="round-logo">
+                    <span>Eventra<span>Fest</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tours.html">Tours</a></li>
+                    <li><a href="events.html" class="active">Events</a></li>
+                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Upcoming Special Events</h1>
+            <p>Join our exclusive events designed to create unforgettable travel experiences</p>
+        </div>
+    </section>
+
+    <!-- Events Calendar Section -->
+    <section class="events-calendar">
+        <div class="container">
+            <div class="section-title">
+                <h2>Events Calendar</h2>
+                <p>Browse our upcoming events by month</p>
+            </div>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="month-nav">
+                        <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                        <span class="current-month" id="current-month">November 2023</span>
+                        <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <button id="today-button">Today</button>
+                </div>
+                <div class="calendar-grid" id="calendar">
+                    <!-- Day headers -->
+                    <div class="day-header">Sun</div>
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                    <div class="day-header">Sat</div>
+                    
+                    <!-- Calendar days will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events List Section -->
+    <section class="events-list">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Events</h2>
+                <p>Discover our handpicked selection of special travel experiences</p>
+            </div>
+            <div class="events-container">
+                <!-- Event Card 1 -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Northern Lights">
+                        <div class="event-date">
+                            <div class="event-day">15</div>
+                            <div class="event-month">Nov</div>
+                        </div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Northern Lights Expedition</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Tromsø, Norway</span>
+                            <span><i class="fas fa-clock"></i> 7:00 PM</span>
+                        </div>
+                        <p class="event-description">Join our expert guides for an evening chase of the magical Aurora Borealis with professional photography tips included.</p>
+                        <div class="event-actions">
+                            <span class="event-price">Ksh. 2400</span>
+                            <button class="register-button">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Wine Tasting">
+                        <div class="event-date">
+                            <div class="event-day">22</div>
+                            <div class="event-month">Nov</div>
+                        </div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Tuscany Wine Masterclass</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Florence, Italy</span>
+                            <span><i class="fas fa-clock"></i> 3:00 PM</span>
+                        </div>
+                        <p class="event-description">Experience a private tour and tasting at a historic vineyard with a sommelier-led masterclass on Italian wines.</p>
+                        <div class="event-actions">
+                            <span class="event-price">Ksh. 5500</span>
+                            <button class="register-button">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Hot Air Balloon">
+                        <div class="event-date">
+                            <div class="event-day">5</div>
+                            <div class="event-month">Dec</div>
+                        </div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Cappadocia Sunrise Balloon Ride</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Göreme, Turkey</span>
+                            <span><i class="fas fa-clock"></i> 5:30 AM</span>
+                        </div>
+                        <p class="event-description">Float above the fairy chimneys at sunrise with this exclusive small-group balloon experience.</p>
+                        <div class="event-actions">
+                            <span class="event-price">Ksh. 6999</span>
+                            <button class="register-button">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 4 -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Japanese Festival">
+                        <div class="event-date">
+                            <div class="event-day">10</div>
+                            <div class="event-month">Dec</div>
+                        </div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Kyoto Cultural Immersion</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Kyoto, Japan</span>
+                            <span><i class="fas fa-clock"></i> All Day</span>
+                        </div>
+                        <p class="event-description">Private access to traditional tea ceremonies, kimono dressing, and a guided tour of Kyoto's winter illuminations.</p>
+                        <div class="event-actions">
+                            <span class="event-price">Ksh. 5599</span>
+                            <button class="register-button">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 5 -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="New Year's Eve">
+                        <div class="event-date">
+                            <div class="event-day">31</div>
+                            <div class="event-month">Dec</div>
+                        </div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Sydney NYE VIP Experience</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Sydney, Australia</span>
+                            <span><i class="fas fa-clock"></i> 8:00 PM</span>
+                        </div>
+                        <p class="event-description">Exclusive harbor cruise with premium views of the famous fireworks and gourmet dining experience.</p>
+                        <div class="event-actions">
+                            <span class="event-price">Ksh. 4999</span>
+                            <button class="register-button">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Card 6 -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Beach Party">
+                        <div class="event-date">
+                            <div class="event-day">7</div>
+                            <div class="event-month">Jan</div>
+                        </div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Full Moon Beach Party</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Koh Phangan, Thailand</span>
+                            <span><i class="fas fa-clock"></i> 9:00 PM</span>
+                        </div>
+                        <p class="event-description">VIP access to the legendary full moon party with premium open bar and private beach area.</p>
+                        <div class="event-actions">
+                            <span class="event-price">Ksh. 11129</span>
+                            <button class="register-button">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Stay Updated on New Events</h2>
+            <p>Subscribe to our newsletter to receive early access and special offers for upcoming events</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="newsletter-button">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer (consistent with landing page) -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <p class="copyright">&copy; 2025 Eventra Fest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Calendar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Current date
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            
+            // Event dates (for demo purposes)
+            const eventDates = [
+                '2023-11-15',
+                '2023-11-22',
+                '2023-12-05',
+                '2023-12-10',
+                '2023-12-31',
+                '2024-01-07'
+            ];
+            
+            // Render calendar
+            function renderCalendar(month, year) {
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                                  "July", "August", "September", "October", "November", "December"];
+                
+                // Update month/year display
+                document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
+                
+                // Get first day of month and total days in month
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                
+                // Clear previous calendar days
+                const calendarGrid = document.getElementById('calendar');
+                while (calendarGrid.children.length > 7) {
+                    calendarGrid.removeChild(calendarGrid.lastChild);
+                }
+                
+                // Add empty cells for days before the first day of the month
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.className = 'calendar-day empty';
+                    calendarGrid.appendChild(emptyDay);
+                }
+                
+                // Add days of the month
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day';
+                    
+                    // Format date for comparison
+                    const formattedDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    
+                    // Check if this date has an event
+                    if (eventDates.includes(formattedDate)) {
+                        dayElement.classList.add('has-event');
+                    }
+                    
+                    // Add day number
+                    const dayNumber = document.createElement('div');
+                    dayNumber.className = 'day-number';
+                    dayNumber.textContent = day;
+                    dayElement.appendChild(dayNumber);
+                    
+                    // Add event indicator if needed
+                    if (eventDates.includes(formattedDate)) {
+                        const eventIndicator = document.createElement('div');
+                        eventIndicator.className = 'event-indicator';
+                        dayElement.appendChild(eventIndicator);
+                    }
+                    
+                    // Highlight current day
+                    if (day === currentDate.getDate() && month === currentDate.getMonth() && year === currentDate.getFullYear()) {
+                        dayElement.style.backgroundColor = '#f0f0f0';
+                        dayElement.style.fontWeight = 'bold';
+                    }
+                    
+                    calendarGrid.appendChild(dayElement);
+                }
+            }
+            
+            // Initial render
+            renderCalendar(currentMonth, currentYear);
+            
+            // Month navigation
+            document.getElementById('prev-month').addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar(currentMonth, currentYear);
+            });
+            
+            document.getElementById('next-month').addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar(currentMonth, currentYear);
+            });
+            
+            document.getElementById('today-button').addEventListener('click', function() {
+                currentDate = new Date();
+                currentMonth = currentDate.getMonth();
+                currentYear = currentDate.getFullYear();
+                renderCalendar(currentMonth, currentYear);
+            });
+            
+            // Register button functionality
+            const registerButtons = document.querySelectorAll('.register-button');
+            registerButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const eventCard = this.closest('.event-card');
+                    const eventName = eventCard.querySelector('h3').textContent;
+                    alert(`Registration for "${eventName}" has been added to your cart!`);
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('.newsletter-input');
+                alert(`Thank you for subscribing with ${emailInput.value}! You'll receive our next newsletter soon.`);
+                emailInput.value = '';
+            });
+            
+            // Active navigation link highlighting
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Packages | Eventra Fest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles (reused from landing page) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles (consistent with landing page) */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+        /* Page Banner */
+        .page-banner {
+            height: 300px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                              url('https://images.unsplash.com/photo-1499678329028-101435549a4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px; /* Account for fixed header */
+        }
+
+        .page-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+        }
+
+        /* Tours Filter Section */
+        .tours-filter {
+            background-color: #f5f5f5;
+            padding: 2rem 0;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .filter-group select, 
+        .filter-group input {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        .filter-button {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            align-self: flex-end;
+        }
+
+        .filter-button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Tours Grid Section */
+        .tours-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .tour-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .tour-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .tour-card:hover .tour-image img {
+            transform: scale(1.1);
+        }
+
+        .tour-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tour-info {
+            padding: 1.5rem;
+        }
+
+        .tour-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .tour-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #7f8c8d;
+        }
+
+        .tour-price {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 1.3rem;
+        }
+
+        .tour-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .tour-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature {
+            background-color: #f5f5f5;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .tour-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tour-link {
+            display: inline-block;
+            color: #e74c3c;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .tour-link:hover {
+            color: #c0392b;
+        }
+
+        .book-button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .book-button:hover {
+            background-color: #1a252f;
+        }
+
+        /* Testimonials Preview */
+        .testimonials-preview {
+            background-color: #2c3e50;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .testimonials-preview h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+        }
+
+        .rating {
+            color: #f1c40f;
+            margin-bottom: 1rem;
+        }
+
+        .view-all {
+            display: inline-block;
+            color: white;
+            border: 2px solid white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-all:hover {
+            background-color: white;
+            color: #2c3e50;
+        }
+
+        /* Footer (consistent with landing page) */
+        footer {
+            background-color: #1a252f;
+            color: #95a5a6;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e74c3c;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-banner p {
+                font-size: 1rem;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-button {
+                width: 100%;
+            }
+
+            .tours-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-banner h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem;
+            }
+
+            .tour-actions {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .book-button {
+                width: 100%;
+            }
+        }
+         /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+        
+        .booking-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .booking-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .booking-summary {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-total {
+            font-weight: 700;
+            border-top: 1px solid #ddd;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .submit-booking {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .submit-booking:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        /* Logo Styles */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .round-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .round-logo {
+            transform: rotate(15deg);
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo span span {
+            color: #e74c3c;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation (consistent with landing page) -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <!-- Round logo image -->
+                    <img src="logo.jpg" alt="Eventra Fest Logo" class="round-logo">
+                    <span>Eventra<span>Fest</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tours.html" class="active">Tours</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Explore Our Tour Packages</h1>
+            <p>Discover handcrafted travel experiences designed to create unforgettable memories</p>
+        </div>
+    </section>
+
+    <!-- Tours Filter Section -->
+    <section class="tours-filter">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="destination">Destination</label>
+                    <select id="destination">
+                        <option value="all">All Destinations</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia</option>
+                        <option value="americas">Americas</option>
+                        <option value="africa">Africa</option>
+                        <option value="oceania">Oceania</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="duration">Duration</label>
+                    <select id="duration">
+                        <option value="all">Any Duration</option>
+                        <option value="short">1-5 Days</option>
+                        <option value="medium">6-10 Days</option>
+                        <option value="long">11+ Days</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price-range">Price Range</label>
+                    <select id="price-range">
+                        <option value="all">Any Price</option>
+                        <option value="budget">Under Ksh. 500</option>
+                        <option value="mid-range">Ksh. 500 - Ksh. 1500</option>
+                        <option value="premium">Ksh. 1500+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="tour-type">Tour Type</label>
+                    <select id="tour-type">
+                        <option value="all">All Types</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="beach">Beach</option>
+                        <option value="wildlife">Wildlife</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+                <button class="filter-button">Filter Tours</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Grid Section -->
+    <section class="tours-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Featured Tours</h2>
+                <p>Browse through our carefully curated selection of travel experiences</p>
+            </div>
+            <div class="tours-grid" id="tours-container">
+                <!-- Tour Card 1 -->
+                <div class="tour-card" data-destination="europe" data-duration="medium" data-price="mid-range" data-type="cultural">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="European Cities">
+                        <span class="tour-badge">Popular</span>
+                    </div>
+                    <div class="tour-info">
+                        <h3>European Highlights</h3>
+                        <div class="tour-meta">
+                            <span>10 Days / 9 Nights</span>
+                            <span class="tour-price">Ksh. 1,899</span>
+                        </div>
+                        <p class="tour-description">Experience the rich history and culture of Europe's most iconic cities including Paris, Rome, and Barcelona.</p>
+                        <div class="tour-features">
+                            <span class="feature">Guided Tours</span>
+                            <span class="feature">4-Star Hotels</span>
+                            <span class="feature">Breakfast Included</span>
+                        </div>
+                        <div class="tour-actions">
+                            <a href="#" class="tour-link">View Details</a>
+                            <button class="book-button">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 2 -->
+                <div class="tour-card" data-destination="asia" data-duration="long" data-price="premium" data-type="luxury">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1530&q=80" alt="Japanese Temple">
+                        <span class="tour-badge">Luxury</span>
+                    </div>
+                    <div class="tour-info">
+                        <h3>Japan Luxury Experience</h3>
+                        <div class="tour-meta">
+                            <span>14 Days / 13 Nights</span>
+                            <span class="tour-price">Ksh. 4,299</span>
+                        </div>
+                        <p class="tour-description">Immerse yourself in Japanese culture with this luxury tour featuring ryokan stays, kaiseki meals, and private guides.</p>
+                        <div class="tour-features">
+                            <span class="feature">5-Star Accommodation</span>
+                            <span class="feature">Private Guide</span>
+                            <span class="feature">Cultural Experiences</span>
+                        </div>
+                        <div class="tour-actions">
+                            <a href="#" class="tour-link">View Details</a>
+                            <button class="book-button">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 3 -->
+                <div class="tour-card" data-destination="africa" data-duration="medium" data-price="mid-range" data-type="wildlife">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80" alt="African Safari">
+                        <span class="tour-badge">New</span>
+                    </div>
+                    <div class="tour-info">
+                        <h3>African Safari Adventure</h3>
+                        <div class="tour-meta">
+                            <span>8 Days / 7 Nights</span>
+                            <span class="tour-price">Ksh. 2,499</span>
+                        </div>
+                        <p class="tour-description">Witness the Big Five in their natural habitat with expert guides in Kenya's premier national parks.</p>
+                        <div class="tour-features">
+                            <span class="feature">Game Drives</span>
+                            <span class="feature">Lodge Stays</span>
+                            <span class="feature">Conservation Focus</span>
+                        </div>
+                        <div class="tour-actions">
+                            <a href="#" class="tour-link">View Details</a>
+                            <button class="book-button">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 4 -->
+                <div class="tour-card" data-destination="oceania" data-duration="short" data-price="budget" data-type="beach">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" alt="Tropical Island">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Fiji Island Escape</h3>
+                        <div class="tour-meta">
+                            <span>5 Days / 4 Nights</span>
+                            <span class="tour-price">Ksh. 899</span>
+                        </div>
+                        <p class="tour-description">Relax on pristine beaches, snorkel vibrant coral reefs, and experience Fijian hospitality at its finest.</p>
+                        <div class="tour-features">
+                            <span class="feature">Beachfront Resort</span>
+                            <span class="feature">Snorkeling</span>
+                            <span class="feature">Cultural Show</span>
+                        </div>
+                        <div class="tour-actions">
+                            <a href="#" class="tour-link">View Details</a>
+                            <button class="book-button">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 5 -->
+                <div class="tour-card" data-destination="americas" data-duration="medium" data-price="mid-range" data-type="adventure">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Grand Canyon">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Southwest USA Adventure</h3>
+                        <div class="tour-meta">
+                            <span>7 Days / 6 Nights</span>
+                            <span class="tour-price">Ksh. 1,599</span>
+                        </div>
+                        <p class="tour-description">Explore the stunning landscapes of the American Southwest including the Grand Canyon, Zion, and Bryce Canyon.</p>
+                        <div class="tour-features">
+                            <span class="feature">Hiking</span>
+                            <span class="feature">Small Group</span>
+                            <span class="feature">Expert Guide</span>
+                        </div>
+                        <div class="tour-actions">
+                            <a href="#" class="tour-link">View Details</a>
+                            <button class="book-button">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Card 6 -->
+                <div class="tour-card" data-destination="europe" data-duration="short" data-price="budget" data-type="cultural">
+                    <div class="tour-image">
+                        <img src="https://images.unsplash.com/photo-1491557345352-5929e343eb89?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Prague">
+                        <span class="tour-badge">Best Value</span>
+                    </div>
+                    <div class="tour-info">
+                        <h3>Prague & Budapest</h3>
+                        <div class="tour-meta">
+                            <span>5 Days / 4 Nights</span>
+                            <span class="tour-price">Ksh. 699</span>
+                        </div>
+                        <p class="tour-description">Discover two of Europe's most beautiful cities with this affordable tour including walking tours and river cruises.</p>
+                        <div class="tour-features">
+                            <span class="feature">City Tours</span>
+                            <span class="feature">Central Hotels</span>
+                            <span class="feature">Local Cuisine</span>
+                        </div>
+                        <div class="tour-actions">
+                            <a href="#" class="tour-link">View Details</a>
+                            <button class="book-button">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Preview -->
+    <section class="testimonials-preview">
+        <div class="container">
+            <h2>What Our Travelers Say</h2>
+            <div class="testimonial-card">
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The European Highlights tour exceeded all our expectations. The guides were knowledgeable, the hotels were perfectly located, and we saw so much more than we could have on our own. Worth every penny!"</p>
+                <p class="testimonial-author">— Sarah Johnson, New York</p>
+            </div>
+            <a href="testimonials.html" class="view-all">View All Testimonials</a>
+        </div>
+    </section>
+
+    <!-- Footer (consistent with landing page) -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <p class="copyright">&copy; 2025 Eventra Fest. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        document.querySelector('.filter-button').addEventListener('click', function() {
+            const destination = document.getElementById('destination').value;
+            const duration = document.getElementById('duration').value;
+            const priceRange = document.getElementById('price-range').value;
+            const tourType = document.getElementById('tour-type').value;
+            
+            const tourCards = document.querySelectorAll('.tour-card');
+            
+            tourCards.forEach(card => {
+                const cardDestination = card.getAttribute('data-destination');
+                const cardDuration = card.getAttribute('data-duration');
+                const cardPrice = card.getAttribute('data-price');
+                const cardType = card.getAttribute('data-type');
+                
+                const destinationMatch = destination === 'all' || cardDestination === destination;
+                const durationMatch = duration === 'all' || cardDuration === duration;
+                const priceMatch = priceRange === 'all' || cardPrice === priceRange;
+                const typeMatch = tourType === 'all' || cardType === tourType;
+                
+                if (destinationMatch && durationMatch && priceMatch && typeMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Active navigation link highlighting
+        const currentPage = window.location.pathname.split('/').pop();
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+    <script>
+    
+        // Book Now Modal Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookButtons = document.querySelectorAll('.book-button');
+            const modal = document.getElementById('bookingModal');
+            const closeModal = document.querySelector('.close-modal');
+            const bookingForm = document.getElementById('bookingForm');
+            
+            // Open modal when Book Now is clicked
+            bookButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tourCard = this.closest('.tour-card');
+                    const tourName = tourCard.querySelector('h3').textContent;
+                    const tourMeta = tourCard.querySelector('.tour-meta');
+                    const tourDuration = tourMeta.querySelector('span:first-child').textContent;
+                    const tourPrice = tourMeta.querySelector('.tour-price').textContent;
+                    
+                    // Update modal with tour info
+                    document.getElementById('modalTourName').textContent = tourName;
+                    document.getElementById('modalTourDuration').textContent = tourDuration;
+                    document.getElementById('modalTourPrice').textContent = tourPrice;
+                    
+                    // Calculate initial total (2 travelers by default)
+                    const priceValue = parseFloat(tourPrice.replace(/[^0-9.]/g, ''));
+                    document.getElementById('travelers').value = '2';
+                    document.getElementById('modalTourTotal').textContent = '$' + (priceValue * 2).toLocaleString();
+                    
+                    // Show modal
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Close modal when X is clicked
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Update total when travelers changes
+            document.getElementById('travelers').addEventListener('change', function() {
+                const priceText = document.getElementById('modalTourPrice').textContent;
+                const priceValue = parseFloat(priceText.replace(/[^0-9.]/g, ''));
+                const travelers = parseInt(this.value) || 1;
+                document.getElementById('modalTourTotal').textContent = '$' + (priceValue * travelers).toLocaleString();
+            });
+            
+            // Form submission
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const tourName = document.getElementById('modalTourName').textContent;
+                const travelers = document.getElementById('travelers').value;
+                const firstName = document.getElementById('firstName').value;
+                
+                // Show success message
+                alert(`Thank you, ${firstName}! Your booking for ${tourName} (${travelers} travelers) has been received. We'll contact you shortly to confirm.`);
+                
+                // Close modal and reset form
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                bookingForm.reset();
+            });
+        });
+    </script>
+
+    <!-- Book Now Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Your Tour</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <form class="booking-form" id="bookingForm">
+                <div class="booking-summary">
+                    <h4>Booking Summary</h4>
+                    <div class="summary-item">
+                        <span>Tour:</span>
+                        <span id="modalTourName">European Highlights</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Duration:</span>
+                        <span id="modalTourDuration">10 Days / 9 Nights</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Price per person:</span>
+                        <span id="modalTourPrice">Ksh. 1,899</span>
+                    </div>
+                    <div class="summary-item summary-total">
+                        <span>Total:</span>
+                        <span id="modalTourTotal">Ksh. 3,798</span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookingDate">Travel Date</label>
+                        <input type="date" id="bookingDate" name="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelers">Travelers</label>
+                        <select id="travelers" name="travelers" required>
+                            <option value="">Select</option>
+                            <option value="1">1 Traveler</option>
+                            <option value="2">2 Travelers</option>
+                            <option value="3">3 Travelers</option>
+                            <option value="4">4 Travelers</option>
+                            <option value="5">5+ Travelers</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests</label>
+                    <textarea id="specialRequests" name="specialRequests" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-booking">Complete Booking</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
